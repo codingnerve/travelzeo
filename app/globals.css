@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+   Travelzeo design tokens
+   Single source of truth for colour, radii, shadows and typography.
+   Never hard-code a hex value in a component - use these tokens.
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* Brand */
+  --color-primary: #0b3a53;
+  --color-primary-hover: #0e4a6b;
+  --color-primary-soft: #e6eef3;
+  --color-secondary: #1677a8;
+  --color-secondary-hover: #12658f;
+  --color-secondary-soft: #e4f1f8;
+  --color-accent: #f5a623;
+  --color-accent-hover: #e0940f;
+  --color-accent-soft: #fdf3e2;
+
+  /* Surfaces */
+  --color-background: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+
+  /* Content */
+  --color-text: #17212b;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Status */
+  --color-success: #16a34a;
+  --color-success-soft: #e8f6ed;
+  --color-error: #dc2626;
+  --color-error-soft: #fdecec;
+  --color-warning: #b45309;
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Radii */
+  --radius-card: 0.875rem;
+  --radius-field: 0.625rem;
+
+  /* Elevation - restrained, no heavy drop shadows */
+  --shadow-card: 0 1px 2px rgb(11 58 83 / 0.04), 0 1px 3px rgb(11 58 83 / 0.06);
+  --shadow-raised: 0 4px 12px rgb(11 58 83 / 0.08), 0 1px 3px rgb(11 58 83 / 0.04);
+  --shadow-panel: 0 12px 32px rgb(11 58 83 / 0.12), 0 2px 8px rgb(11 58 83 / 0.06);
+
+  /* Layout */
+  --container-page: 76rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Type hierarchy defaults. Components may override with utilities. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-primary);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible, consistent keyboard focus everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Native controls inherit the brand accent (checkboxes, radios, ranges). */
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    accent-color: var(--color-secondary);
+  }
+
+  ::selection {
+    background-color: var(--color-secondary);
+    color: #fff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* Skip link - visible only when focused. */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    transition: top 150ms ease;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

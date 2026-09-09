@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="gdl-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="60%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="320" fill="url(#gdl-sky)"/>
+  <circle cx="180" cy="100" r="40" fill="#fef08a" opacity="0.8"/>
+  <rect y="320" width="800" height="130" fill="#475569"/>
+  <!-- Guadalajara Cathedral Spires -->
+  <path d="M 280 320 L 310 100 L 340 320 Z M 460 320 L 490 100 L 520 320 Z" fill="#eab308"/>
+  <rect x="340" y="220" width="120" height="100" fill="#ca8a04"/>
+  <path d="M 370 220 Q 400 160 430 220 Z" fill="#a16207"/>
+</svg>

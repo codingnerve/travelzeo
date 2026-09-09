@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="60%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="280" fill="url(#sky)"/>
+  <circle cx="680" cy="90" r="45" fill="#f59e0b" opacity="0.9"/>
+  <path d="M0 240 Q 200 230 400 245 T 800 240 L 800 450 L 0 450 Z" fill="url(#sea)"/>
+  <path d="M0 340 Q 300 320 800 360 L 800 450 L 0 450 Z" fill="url(#sand)"/>
+  <!-- Palm Trees -->
+  <path d="M120 450 Q 140 300 160 220" stroke="#78350f" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M160 220 Q 100 180 60 200 M160 220 Q 130 160 110 140 M160 220 Q 200 160 230 150 M160 220 Q 220 190 250 220 M160 220 Q 170 150 160 120" stroke="#059669" stroke-width="8" fill="none" stroke-linecap="round"/>
+</svg>

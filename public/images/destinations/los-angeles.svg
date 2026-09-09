@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="la-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="60%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="340" fill="url(#la-sky)"/>
+  <circle cx="650" cy="140" r="55" fill="#ffffff" opacity="0.85"/>
+  <rect y="340" width="800" height="110" fill="#334155"/>
+  <!-- LA Palm Trees Silhouette -->
+  <path d="M 200 450 Q 210 250 230 120" stroke="#0f172a" stroke-width="10" fill="none"/>
+  <path d="M 230 120 Q 170 80 130 100 M 230 120 Q 190 60 170 40 M 230 120 Q 270 50 300 40 M 230 120 Q 290 80 320 110" stroke="#0f172a" stroke-width="6" fill="none"/>
+  <path d="M 500 450 Q 505 280 515 160" stroke="#0f172a" stroke-width="8" fill="none"/>
+  <path d="M 515 160 Q 460 130 430 140 M 515 160 Q 480 100 460 90 M 515 160 Q 560 90 580 80 M 515 160 Q 570 120 590 140" stroke="#0f172a" stroke-width="5" fill="none"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="miami-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="60%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a5f3fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="280" fill="url(#miami-sky)"/>
+  <rect y="280" width="800" height="170" fill="#0d9488"/>
+  <!-- Art Deco Buildings -->
+  <rect x="120" y="160" width="100" height="120" fill="#f472b6" rx="10"/>
+  <rect x="250" y="120" width="120" height="160" fill="#38bdf8" rx="10"/>
+  <rect x="400" y="140" width="110" height="140" fill="#fbbf24" rx="10"/>
+  <rect x="540" y="180" width="140" height="100" fill="#a7f3d0" rx="10"/>
+</svg>

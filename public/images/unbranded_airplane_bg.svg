@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" width="1600" height="600">
+  <defs>
+    <!-- Dark Sky Gradient -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041622"/>
+      <stop offset="45%" stop-color="#072b40"/>
+      <stop offset="85%" stop-color="#0e4b6d"/>
+      <stop offset="100%" stop-color="#1677a8"/>
+    </linearGradient>
+
+    <!-- Sunset Horizon Glow -->
+    <radialGradient id="sunGlow" cx="70%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#f5a623" stop-opacity="0.35"/>
+      <stop offset="40%" stop-color="#e07a1e" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#072b40" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Cloud Glow -->
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#072b40" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Metallic Unbranded Aircraft Body Gradient -->
+    <linearGradient id="aircraftBody" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+
+    <!-- Wing Highlight -->
+    <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky Background -->
+  <rect width="1600" height="600" fill="url(#skyGrad)"/>
+  <rect width="1600" height="600" fill="url(#sunGlow)"/>
+
+  <!-- Stars / Ambient Lights -->
+  <g fill="#ffffff" opacity="0.4">
+    <circle cx="150" cy="80" r="1"/>
+    <circle cx="320" cy="120" r="1.5"/>
+    <circle cx="580" cy="60" r="1"/>
+    <circle cx="850" cy="90" r="1.2"/>
+    <circle cx="1100" cy="50" r="1"/>
+    <circle cx="1380" cy="110" r="1.5"/>
+  </g>
+
+  <!-- Cloud Layers -->
+  <path d="M-100 480 Q 200 420 500 470 T 1100 440 T 1700 490 L1700 600 L-100 600 Z" fill="url(#cloudGrad)"/>
+  <path d="M-100 520 Q 300 480 700 510 T 1500 490 L1700 600 L-100 600 Z" fill="#041622" opacity="0.6"/>
+
+  <!-- Jet Contrail Smoke Trail -->
+  <path d="M-50 280 Q 400 240 920 220" stroke="url(#cloudGrad)" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+  <!-- Completely Unbranded Modern Passenger Airplane Silhouette / Jet -->
+  <!-- Positioned climbing gracefully towards the right -->
+  <g transform="translate(880, 130) rotate(-12) scale(1.4)">
+    
+    <!-- Fuselage Body (Plain, No Logos) -->
+    <path d="M 220,50 C 180,42 90,40 -80,48 C -140,51 -180,56 -210,65 C -225,70 -210,75 -190,75 C -130,75 50,70 170,62 C 205,60 228,54 220,50 Z" fill="url(#aircraftBody)" />
+
+    <!-- Nose Cone -->
+    <path d="M 220,50 C 228,52 225,56 215,58 C 205,60 200,50 220,50 Z" fill="#cbd5e1"/>
+
+    <!-- Cockpit Windows -->
+    <path d="M 195,47 Q 205,48 208,51 L 192,53 Z" fill="#0f172a" opacity="0.85"/>
+
+    <!-- Main Swept-back Port Wing -->
+    <path d="M 40,58 L -90,125 C -100,130 -105,125 -95,118 L 15,57 Z" fill="url(#wingGrad)"/>
+
+    <!-- Starboard Wing Tip -->
+    <path d="M 60,46 L 20,-15 C 15,-20 20,-20 25,-15 L 85,44 Z" fill="url(#wingGrad)" opacity="0.9"/>
+
+    <!-- Jet Engines (Unbranded Turbofans) -->
+    <ellipse cx="-15" cy="85" rx="22" ry="7" fill="#475569"/>
+    <ellipse cx="-18" cy="85" rx="7" ry="6" fill="#1e293b"/>
+    
+    <!-- Vertical Tail Fin (Clean Plain White - Zero Logo) -->
+    <path d="M -150,50 L -215,-10 C -220,-15 -215,-18 -205,-15 L -170,48 Z" fill="url(#aircraftBody)"/>
+
+    <!-- Horizontal Tail Stabilizers -->
+    <path d="M -180,53 L -225,30 C -228,28 -225,26 -220,28 L -190,52 Z" fill="#94a3b8"/>
+  </g>
+</svg>
