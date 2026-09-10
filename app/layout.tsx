@@ -20,6 +20,14 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/favicon.png", type: "image/png" },
+    ],
+    shortcut: "/favicon.png",
+    apple: "/apple-touch-icon.png",
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -28,11 +36,20 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     title: `${siteConfig.name} | Flight Search and Booking Requests`,
     description: siteConfig.description,
+    images: [
+      {
+        url: "/icon.png",
+        width: 1024,
+        height: 1024,
+        alt: siteConfig.name,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} | Flight Search and Booking Requests`,
     description: siteConfig.description,
+    images: ["/icon.png"],
   },
 };
 

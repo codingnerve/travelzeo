@@ -1,6 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { Icon } from "@/components/ui/Icon";
 
 export function Logo({
   className,
@@ -17,25 +17,32 @@ export function Logo({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center gap-2 rounded-sm text-xl font-extrabold tracking-tight group",
-        isLight ? "text-white" : "text-primary",
+        "inline-flex items-center rounded-md transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
         className,
       )}
       aria-label="Travelzeo home"
     >
-      <span className={cn(
-        "flex size-7 items-center justify-center rounded-full transition-transform group-hover:scale-110 shrink-0",
-        isLight ? "bg-accent text-slate-900 shadow-sm" : "bg-primary text-white shadow-sm"
-      )}>
-        <Icon name="plane" size={14} className="-rotate-45" />
-      </span>
-      <span className="inline-flex items-baseline gap-0.5">
-        <span>TRAVEL</span>
-        <span className={isLight ? "text-sky-300" : "text-secondary"}>ZEO</span>
-        <span aria-hidden="true" className="mb-1 size-1.5 rounded-full bg-accent" />
-      </span>
+      <div
+        className={cn(
+          "relative flex items-center justify-center transition-all",
+          isLight && "rounded-lg bg-white/95 px-2.5 py-1 shadow-sm backdrop-blur-sm hover:bg-white"
+        )}
+      >
+        <Image
+          src="/logo.png"
+          alt="Travelzeo - Journeys Beyond Boundaries"
+          width={400}
+          height={160}
+          className={cn(
+            "h-9 sm:h-10 w-auto object-contain",
+            isLight ? "h-8 sm:h-9" : ""
+          )}
+          priority
+        />
+      </div>
     </Link>
   );
 }
+
 
 
