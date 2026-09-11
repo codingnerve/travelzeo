@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -83,6 +84,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         would otherwise cover the last rows of the footer.
       */}
       <body className="flex min-h-full flex-col pb-20 lg:pb-0">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18443187659"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-aw-18443187659" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'AW-18443187659');
+          `}
+        </Script>
         <a href="#main-content" className="skip-link rounded-field bg-primary px-4 py-2 text-sm font-semibold text-white">
           Skip to main content
         </a>
