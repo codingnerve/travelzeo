@@ -5,6 +5,20 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { searchAirports, type Airport } from "@/lib/mock/airports";
 import { cn } from "@/lib/utils";
 
+/** Language for the strings the field owns. Its label and placeholder come from the caller. */
+type Lang = "en" | "es";
+
+const copy: Record<Lang, { empty: string; suggestions: (label: string) => string }> = {
+  en: {
+    empty: "No matching airports.",
+    suggestions: (label) => `${label} suggestions`,
+  },
+  es: {
+    empty: "No se encontraron aeropuertos.",
+    suggestions: (label) => `Sugerencias de ${label.toLowerCase()}`,
+  },
+};
+
 /**
  * Accessible airport combobox: text input + filtered listbox.
  * Follows the WAI-ARIA combobox pattern so it is usable by keyboard alone.
@@ -17,6 +31,7 @@ export function AirportField({
   onChange,
   placeholder,
   error,
+  lang = "en",
 }: {
   id: string;
   label: string;
@@ -25,7 +40,9 @@ export function AirportField({
   onChange: (airport: Airport | null) => void;
   placeholder?: string;
   error?: string;
+  lang?: Lang;
 }) {
+  const t = copy[lang];
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -143,11 +160,11 @@ export function AirportField({
         <ul
           id={listId}
           role="listbox"
-          aria-label={`${label} suggestions`}
+          aria-label={t.suggestions(label)}
           className="absolute left-0 right-0 top-full z-30 mt-2 max-h-72 overflow-y-auto rounded-card border border-border bg-surface py-1 shadow-panel"
         >
           {results.length === 0 ? (
-            <li className="px-4 py-3 text-sm text-muted">No matching airports.</li>
+            <li className="px-4 py-3 text-sm text-muted">{t.empty}</li>
           ) : (
             results.map((airport, index) => (
               <li key={airport.code} id={`${listId}-${airport.code}`} role="option" aria-selected={index === activeIndex}>

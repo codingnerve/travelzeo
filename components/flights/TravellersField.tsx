@@ -12,13 +12,57 @@ export type Travellers = {
 
 export const defaultTravellers: Travellers = { adults: 1, children: 0, infants: 0 };
 
+/** Language for the field's own copy. English unless a caller asks otherwise. */
+export type Lang = "en" | "es";
+
 const limits = {
-  adults: { min: 1, max: 9, label: "Adults", hint: "12 years and over" },
-  children: { min: 0, max: 8, label: "Children", hint: "2 to 11 years" },
-  infants: { min: 0, max: 4, label: "Infants", hint: "Under 2 years, on lap" },
+  adults: { min: 1, max: 9 },
+  children: { min: 0, max: 8 },
+  infants: { min: 0, max: 4 },
 } as const;
 
-export function summariseTravellers({ adults, children, infants }: Travellers): string {
+type TravellerCopy = {
+  travellers: string;
+  adults: { label: string; hint: string };
+  children: { label: string; hint: string };
+  infants: { label: string; hint: string };
+  note: string;
+  remove: (label: string) => string;
+  add: (label: string) => string;
+};
+
+const copy: Record<Lang, TravellerCopy> = {
+  en: {
+    travellers: "Travellers",
+    adults: { label: "Adults", hint: "12 years and over" },
+    children: { label: "Children", hint: "2 to 11 years" },
+    infants: { label: "Infants", hint: "Under 2 years, on lap" },
+    note: "Infants travel on an adult's lap, so there cannot be more infants than adults.",
+    remove: (label) => `Remove one ${label.toLowerCase()}`,
+    add: (label) => `Add one ${label.toLowerCase()}`,
+  },
+  es: {
+    travellers: "Pasajeros",
+    adults: { label: "Adultos", hint: "12 años en adelante" },
+    children: { label: "Niños", hint: "De 2 a 11 años" },
+    infants: { label: "Bebés", hint: "Menores de 2 años, en brazos" },
+    note: "Los bebés viajan en brazos de un adulto, por lo que no puede haber más bebés que adultos.",
+    remove: (label) => `Quitar un ${label.toLowerCase()}`,
+    add: (label) => `Agregar un ${label.toLowerCase()}`,
+  },
+};
+
+export function summariseTravellers(
+  { adults, children, infants }: Travellers,
+  lang: Lang = "en",
+): string {
+  if (lang === "es") {
+    const parts = [`${adults} Adulto${adults > 1 ? "s" : ""}`];
+    if (children > 0) parts.push(`${children} Niño${children > 1 ? "s" : ""}`);
+    if (infants > 0) parts.push(`${infants} Bebé${infants > 1 ? "s" : ""}`);
+    return parts.join(", ");
+  }
+
   const parts = [`${adults} Adult${adults > 1 ? "s" : ""}`];
   if (children > 0) parts.push(`${children} Child${children > 1 ? "ren" : ""}`);
   if (infants > 0) parts.push(`${infants} Infant${infants > 1 ? "s" : ""}`);
@@ -28,10 +72,13 @@ export function summariseTravellers({ adults, children, infants }: Travellers): 
 export function TravellersField({
   value,
   onChange,
+  lang = "en",
 }: {
   value: Travellers;
   onChange: (next: Travellers) => void;
+  lang?: Lang;
 }) {
+  const t = copy[lang];
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
@@ -64,7 +111,7 @@ export function TravellersField({
   return (
     <div ref={wrapperRef} className="relative">
       <span className="block text-xs font-bold uppercase tracking-[0.08em] text-muted">
-        Travellers
+        {t.travellers}
       </span>
       <button
         type="button"
@@ -75,7 +122,7 @@ export function TravellersField({
       >
         <Icon name="users" size={18} className="shrink-0 text-muted" />
         <span className="min-w-0 flex-1 truncate text-base font-semibold text-text">
-          {summariseTravellers(value)}
+          {summariseTravellers(value, lang)}
         </span>
         <Icon
           name="chevronDown"
@@ -91,20 +138,21 @@ export function TravellersField({
         >
           <ul className="space-y-4">
             {(Object.keys(limits) as Array<keyof Travellers>).map((key) => {
-              const config = limits[key];
+              const bounds = limits[key];
+              const text = t[key];
               return (
                 <li key={key} className="flex items-center justify-between gap-4">
                   <span>
                     <span className="block text-sm font-semibold text-text">
-                      {config.label}
+                      {text.label}
                     </span>
-                    <span className="block text-xs text-muted">{config.hint}</span>
+                    <span className="block text-xs text-muted">{text.hint}</span>
                   </span>
                   <span className="flex items-center gap-2">
                     <Stepper
-                      label={`Remove one ${config.label.toLowerCase()}`}
+                      label={t.remove(text.label)}
                       symbol="minus"
-                      disabled={value[key] <= config.min}
+                      disabled={value[key] <= bounds.min}
                       onClick={() => step(key, -1)}
                     />
                     <span
@@ -114,10 +162,10 @@ export function TravellersField({
                       {value[key]}
                     </span>
                     <Stepper
-                      label={`Add one ${config.label.toLowerCase()}`}
+                      label={t.add(text.label)}
                       symbol="plus"
                       disabled={
-                        value[key] >= config.max ||
+                        value[key] >= bounds.max ||
                         (key === "infants" && value.infants >= value.adults)
                       }
                       onClick={() => step(key, 1)}
@@ -128,8 +176,7 @@ export function TravellersField({
             })}
           </ul>
           <p className="mt-4 border-t border-border pt-3 text-xs text-muted">
-            Infants travel on an adult&apos;s lap, so there cannot be more infants
-            than adults.
+            {t.note}
           </p>
         </div>
       ) : null}

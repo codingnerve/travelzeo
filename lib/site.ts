@@ -66,6 +66,7 @@ export type NavLink = {
 
 export const primaryNav: NavLink[] = [
   { label: "Airlines", href: "/airlines" },
+  { label: "Vuelos", href: "/vuelos" },
   { label: "Trains", href: "/trains" },
   { label: "Car Rental", href: "/car-rental" },
   { label: "Destinations", href: "/destinations" },
@@ -94,6 +95,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: "Popular Routes", href: "/flights#popular-routes" },
       { label: "Destinations", href: "/destinations" },
       { label: "Airlines", href: "/airlines" },
+      { label: "Vuelos", href: "/vuelos" },
       { label: "Trains", href: "/trains" },
       { label: "Car Rental", href: "/car-rental" },
       { label: "Deals", href: "/deals" },

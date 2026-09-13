@@ -15,18 +15,89 @@ import {
 
 export type TripType = "round-trip" | "one-way" | "multi-city";
 
-const tripTypes: { value: TripType; label: string }[] = [
-  { value: "round-trip", label: "Round Trip" },
-  { value: "one-way", label: "One Way" },
-  { value: "multi-city", label: "Multi City" },
-];
+/** Language for the widget's copy. English unless a caller asks otherwise. */
+export type Lang = "en" | "es";
 
-const cabinClasses = [
-  { value: "economy", label: "Economy" },
-  { value: "premium-economy", label: "Premium Economy" },
-  { value: "business", label: "Business" },
-  { value: "first", label: "First" },
-];
+type SearchCopy = {
+  formLabel: string;
+  tripTypeLegend: string;
+  tripTypes: { value: TripType; label: string }[];
+  cabinClasses: { value: string; label: string }[];
+  flight: (index: number) => string;
+  remove: string;
+  from: string;
+  to: string;
+  airportPlaceholder: string;
+  departure: string;
+  returnDate: string;
+  oneWayHint: string;
+  addFlight: string;
+  swap: string;
+  cabin: string;
+  submit: string;
+  disclaimer: string;
+};
+
+const copy: Record<Lang, SearchCopy> = {
+  en: {
+    formLabel: "Flight search",
+    tripTypeLegend: "Trip type",
+    tripTypes: [
+      { value: "round-trip", label: "Round Trip" },
+      { value: "one-way", label: "One Way" },
+      { value: "multi-city", label: "Multi City" },
+    ],
+    cabinClasses: [
+      { value: "economy", label: "Economy" },
+      { value: "premium-economy", label: "Premium Economy" },
+      { value: "business", label: "Business" },
+      { value: "first", label: "First" },
+    ],
+    flight: (index) => `Flight ${index}`,
+    remove: "Remove",
+    from: "From",
+    to: "To",
+    airportPlaceholder: "City or airport",
+    departure: "Departure",
+    returnDate: "Return",
+    oneWayHint: "Not needed for one way",
+    addFlight: "+ Add another flight",
+    swap: "Swap departure and destination",
+    cabin: "Cabin class",
+    submit: "Search Flights",
+    disclaimer:
+      "Travelzeo takes booking requests. Fares are estimates until our team confirms availability with you, and no payment is taken on this website.",
+  },
+  es: {
+    formLabel: "Búsqueda de vuelos",
+    tripTypeLegend: "Tipo de viaje",
+    tripTypes: [
+      { value: "round-trip", label: "Viaje Redondo" },
+      { value: "one-way", label: "Solo Ida" },
+      { value: "multi-city", label: "Multidestino" },
+    ],
+    cabinClasses: [
+      { value: "economy", label: "Turista" },
+      { value: "premium-economy", label: "Turista Premium" },
+      { value: "business", label: "Ejecutiva" },
+      { value: "first", label: "Primera Clase" },
+    ],
+    flight: (index) => `Vuelo ${index}`,
+    remove: "Quitar",
+    from: "Origen",
+    to: "Destino",
+    airportPlaceholder: "Ciudad o aeropuerto",
+    departure: "Salida",
+    returnDate: "Regreso",
+    oneWayHint: "No aplica para viajes solo de ida",
+    addFlight: "+ Agregar otro vuelo",
+    swap: "Intercambiar origen y destino",
+    cabin: "Clase de cabina",
+    submit: "Buscar Vuelos",
+    disclaimer:
+      "Travelzeo recibe solicitudes de reserva. Las tarifas son estimadas hasta que nuestro equipo confirme la disponibilidad contigo, y no se realiza ningún cobro en este sitio web.",
+  },
+};
 
 type Segment = {
   key: string;
@@ -49,7 +120,14 @@ function emptySegment(): Segment {
   };
 }
 
-export function FlightSearch({ className }: { className?: string }) {
+export function FlightSearch({
+  className,
+  lang = "en",
+}: {
+  className?: string;
+  lang?: Lang;
+}) {
+  const t = copy[lang];
   const router = useRouter();
   const [tripType, setTripType] = useState<TripType>("round-trip");
   const [from, setFrom] = useState<Airport | null>(null);
@@ -99,12 +177,12 @@ export function FlightSearch({ className }: { className?: string }) {
         "rounded-card border border-border bg-surface p-4 shadow-panel sm:p-6",
         className,
       )}
-      aria-label="Flight search"
+      aria-label={t.formLabel}
     >
       <fieldset>
-        <legend className="sr-only">Trip type</legend>
+        <legend className="sr-only">{t.tripTypeLegend}</legend>
         <div className="inline-flex rounded-full bg-surface-muted p-1">
-          {tripTypes.map((option) => (
+          {t.tripTypes.map((option) => (
             <label
               key={option.value}
               className={cn(
@@ -137,7 +215,7 @@ export function FlightSearch({ className }: { className?: string }) {
             >
               <div className="mb-3 flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-[0.08em] text-secondary">
-                  Flight {index + 1}
+                  {t.flight(index + 1)}
                 </span>
                 {segments.length > 2 ? (
                   <button
@@ -149,16 +227,17 @@ export function FlightSearch({ className }: { className?: string }) {
                     }
                     className="text-xs font-semibold text-muted hover:text-error"
                   >
-                    Remove
+                    {t.remove}
                   </button>
                 ) : null}
               </div>
               <div className="grid gap-4 md:grid-cols-3">
                 <AirportField
                   id={`${baseId}-seg-${index}-from`}
-                  label="From"
+                  label={t.from}
                   icon="planeTakeoff"
-                  placeholder="City or airport"
+                  placeholder={t.airportPlaceholder}
+                  lang={lang}
                   value={segment.from}
                   onChange={(airport) =>
                     updateSegment(segment.key, { from: airport })
@@ -166,15 +245,16 @@ export function FlightSearch({ className }: { className?: string }) {
                 />
                 <AirportField
                   id={`${baseId}-seg-${index}-to`}
-                  label="To"
+                  label={t.to}
                   icon="planeLanding"
-                  placeholder="City or airport"
+                  placeholder={t.airportPlaceholder}
+                  lang={lang}
                   value={segment.to}
                   onChange={(airport) => updateSegment(segment.key, { to: airport })}
                 />
                 <DateField
                   id={`${baseId}-seg-${index}-date`}
-                  label="Departure"
+                  label={t.departure}
                   value={segment.departure}
                   // Earliest date is clamped to today inside DateField.
                   onChange={(date) => updateSegment(segment.key, { departure: date })}
@@ -189,7 +269,7 @@ export function FlightSearch({ className }: { className?: string }) {
               onClick={() => setSegments((current) => [...current, emptySegment()])}
               className="text-sm font-semibold text-secondary hover:underline"
             >
-              + Add another flight
+              {t.addFlight}
             </button>
           ) : null}
         </div>
@@ -200,24 +280,26 @@ export function FlightSearch({ className }: { className?: string }) {
           <div className="relative grid gap-4 sm:grid-cols-2">
             <AirportField
               id={`${baseId}-from`}
-              label="From"
+              label={t.from}
               icon="planeTakeoff"
-              placeholder="City or airport"
+              placeholder={t.airportPlaceholder}
+              lang={lang}
               value={from}
               onChange={setFrom}
             />
             <AirportField
               id={`${baseId}-to`}
-              label="To"
+              label={t.to}
               icon="planeLanding"
-              placeholder="City or airport"
+              placeholder={t.airportPlaceholder}
+              lang={lang}
               value={to}
               onChange={setTo}
             />
             <button
               type="button"
               onClick={swapAirports}
-              aria-label="Swap departure and destination"
+              aria-label={t.swap}
               // Vertically centred on the input row: label (18px) + mt-1.5 (6px)
               // + half the 48px field, less half the 36px button.
               className="absolute left-1/2 top-[1.875rem] z-20 hidden size-9 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-surface text-secondary shadow-card transition-colors hover:border-secondary sm:flex"
@@ -229,17 +311,17 @@ export function FlightSearch({ className }: { className?: string }) {
           <div className="grid gap-4 sm:grid-cols-2">
             <DateField
               id={`${baseId}-depart`}
-              label="Departure"
+              label={t.departure}
               value={departure}
               onChange={setDeparture}
             />
             <DateField
               id={`${baseId}-return`}
-              label="Return"
+              label={t.returnDate}
               value={tripType === "one-way" ? "" : returnDate}
               min={departure}
               disabled={tripType === "one-way"}
-              hint={tripType === "one-way" ? "Not needed for one way" : undefined}
+              hint={tripType === "one-way" ? t.oneWayHint : undefined}
               onChange={setReturnDate}
             />
           </div>
@@ -247,14 +329,14 @@ export function FlightSearch({ className }: { className?: string }) {
       )}
 
       <div className="mt-4 grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
-        <TravellersField value={travellers} onChange={setTravellers} />
+        <TravellersField value={travellers} onChange={setTravellers} lang={lang} />
 
         <div>
           <label
             htmlFor={`${baseId}-cabin`}
             className="block text-xs font-bold uppercase tracking-[0.08em] text-muted"
           >
-            Cabin class
+            {t.cabin}
           </label>
           <div className="mt-1.5 flex items-center gap-2 rounded-field border border-border bg-surface px-3 focus-within:border-secondary">
             <Icon name="seat" size={18} className="shrink-0 text-muted" />
@@ -264,7 +346,7 @@ export function FlightSearch({ className }: { className?: string }) {
               onChange={(event) => setCabin(event.target.value)}
               className="h-12 w-full bg-transparent text-base font-semibold text-text outline-none"
             >
-              {cabinClasses.map((option) => (
+              {t.cabinClasses.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
@@ -275,14 +357,13 @@ export function FlightSearch({ className }: { className?: string }) {
 
         <Button type="submit" variant="accent" size="lg" className="w-full md:w-auto">
           <Icon name="search" size={18} />
-          Search Flights
+          {t.submit}
         </Button>
       </div>
 
       <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted">
         <Icon name="info" size={14} className="mt-0.5 shrink-0" />
-        Travelzeo takes booking requests. Fares are estimates until our team
-        confirms availability with you, and no payment is taken on this website.
+        {t.disclaimer}
       </p>
     </form>
   );
