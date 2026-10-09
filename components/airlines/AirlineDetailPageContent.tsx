@@ -68,7 +68,7 @@ export function AirlineDetailPageContent({ airline }: { airline: Airline }) {
                   {formatPrice(airline.startingFareEstimate)}
                 </span>
                 <span className="text-xs text-muted block mt-0.5">
-                  US & Mexico flights
+                  Starting fare estimate
                 </span>
               </div>
             </div>
@@ -179,7 +179,7 @@ export function AirlineDetailPageContent({ airline }: { airline: Airline }) {
                     Sample Flight Timings for {airline.name}
                   </h3>
                   <p className="text-xs text-muted mb-6">
-                    Representative daily flight schedules operated by {airline.name} on popular US-Mexico routes.
+                    Representative daily flight schedules operated by {airline.name} on popular routes.
                   </p>
 
                   <div className="overflow-x-auto">
@@ -254,7 +254,7 @@ export function AirlineDetailPageContent({ airline }: { airline: Airline }) {
                     href="/flights"
                     className="text-xs font-bold text-secondary uppercase tracking-wider hover:underline flex items-center gap-1"
                   >
-                    View All US & Mexico Routes &rarr;
+                    View All Featured Flight Routes &rarr;
                   </Link>
                 </div>
               </div>

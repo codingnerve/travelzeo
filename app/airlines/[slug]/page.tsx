@@ -8,9 +8,16 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  return airlines.map((airline) => ({
-    slug: airline.slug,
-  }));
+  const slugs = new Set<string>();
+  for (const airline of airlines) {
+    slugs.add(airline.slug);
+    if (airline.aliases) {
+      for (const alias of airline.aliases) {
+        slugs.add(alias);
+      }
+    }
+  }
+  return Array.from(slugs).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -19,13 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!airline) {
     return {
-      title: "Airline Not Found",
+      title: "Airline Not Found | Travelzeo",
     };
   }
 
   return {
-    title: `${airline.name} (${airline.code}) Flights`,
-    description: `Compare ${airline.name} flights between the US and Mexico. Review baggage rules, cabin amenities, and submit booking requests with Travelzeo.`,
+    title: `${airline.name} (${airline.code}) Flights & Ticket Booking | Travelzeo`,
+    description: `Book ${airline.name} (${airline.code}) flights with Travelzeo. Compare fares starting from $${airline.startingFareEstimate}, review baggage allowances, cabin classes, and submit your flight request today.`,
     alternates: { canonical: `/airlines/${airline.slug}` },
   };
 }

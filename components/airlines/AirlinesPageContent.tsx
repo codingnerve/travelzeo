@@ -14,6 +14,7 @@ import { salesPhone } from "@/lib/site";
 const filterOptions = [
   { id: "all", label: "All Airlines" },
   { id: "us", label: "US Carriers" },
+  { id: "international", label: "International" },
   { id: "mexico", label: "Mexico Carriers" },
   { id: "full", label: "Full Service" },
   { id: "lowcost", label: "Low-Cost" },
@@ -26,23 +27,36 @@ const quickRoutes = [
   { from: "Miami", to: "Cancún", fare: "$195" },
 ];
 
+function getVisiblePages(current: number, total: number): (number | string)[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  if (current <= 4) {
+    return [1, 2, 3, 4, 5, "...", total];
+  }
+  if (current >= total - 3) {
+    return [1, "...", total - 4, total - 3, total - 2, total - 1, total];
+  }
+  return [1, "...", current - 1, current, current + 1, "...", total];
+}
+
 export function AirlinesPageContent() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
 
-  const ITEMS_PER_PAGE = 3;
+  const ITEMS_PER_PAGE = 9;
 
   const filteredAirlines = airlines.filter((airline) => {
     const matchesSearch =
       airline.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       airline.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      airline.country.toLowerCase().includes(searchQuery.toLowerCase());
+      airline.country.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (airline.aliases && airline.aliases.some((a) => a.toLowerCase().includes(searchQuery.toLowerCase())));
 
     const matchesFilter =
       selectedFilter === "all" ||
       (selectedFilter === "us" && airline.country === "United States") ||
       (selectedFilter === "mexico" && airline.country === "Mexico") ||
+      (selectedFilter === "international" && airline.country !== "United States" && airline.country !== "Mexico") ||
       (selectedFilter === "full" && airline.type === "Full Service") ||
       (selectedFilter === "lowcost" && airline.type === "Low Cost");
 
@@ -204,19 +218,25 @@ export function AirlinesPageContent() {
 
                 {/* Page Number Pills */}
                 <div className="flex items-center gap-1">
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
-                    <button
-                      key={pageNum}
-                      onClick={() => setCurrentPage(pageNum)}
-                      className={`size-8 rounded-full text-xs font-black transition-all cursor-pointer ${
-                        currentPage === pageNum
-                          ? "bg-primary text-white shadow-card"
-                          : "bg-surface-muted text-muted hover:bg-primary-soft hover:text-primary border border-border"
-                      }`}
-                    >
-                      {pageNum}
-                    </button>
-                  ))}
+                  {getVisiblePages(currentPage, totalPages).map((p, idx) =>
+                    typeof p === "number" ? (
+                      <button
+                        key={p}
+                        onClick={() => setCurrentPage(p)}
+                        className={`size-8 rounded-full text-xs font-black transition-all cursor-pointer ${
+                          currentPage === p
+                            ? "bg-primary text-white shadow-card"
+                            : "bg-surface-muted text-muted hover:bg-primary-soft hover:text-primary border border-border"
+                        }`}
+                      >
+                        {p}
+                      </button>
+                    ) : (
+                      <span key={`ellipsis-${idx}`} className="px-1 text-xs text-muted font-bold select-none">
+                        ...
+                      </span>
+                    )
+                  )}
                 </div>
 
                 <button
