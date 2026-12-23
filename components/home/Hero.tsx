@@ -36,7 +36,7 @@ export function Hero() {
             Find Your Flight. <span className="text-accent">Start Your Journey.</span>
           </h1>
           <p className="mt-3 text-base leading-relaxed text-blue-100/90 sm:text-lg">
-            Search and compare non-stop flight options for your next trip across US and Mexico.
+            vinay Search and compare non-stop flight options for your next trip across US and Mexico.
           </p>
         </div>
 
